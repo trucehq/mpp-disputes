@@ -1,0 +1,24 @@
+{
+  "name": "mpp-disputes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keeps what a client needs to raise a dispute about a Machine Payments Protocol (MPP) payment. Works alongside mppx, with any resolver.",
+  "type": "module",
+  "license": "MIT",
+  "author": "TruceHQ (https://trucehq.com)",
+  "repository": "github:trucehq/mpp-disputes",
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./truce": { "types": "./dist/truce.d.ts", "default": "./dist/truce.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "prepare": "npm run build",
+    "test": "node --test test/*.test.ts"
+  },
+  "engines": { "node": ">=22.18" },
+  "peerDependencies": { "mppx": ">=0.23.9" },
+  "devDependencies": { "@types/node": "^22", "mppx": "0.23.9", "typescript": "^5.9.0", "viem": "^2.57.19" }
+}
