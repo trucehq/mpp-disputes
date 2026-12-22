@@ -1,22 +1,22 @@
-# mpp-disputes
+# @trucehq/mpp-disputes
 
 When an agent pays for something over the [Machine Payments Protocol](https://mpp.dev) and gets a bad answer, or none, it needs to know two things: should it wait or act, and what can it show? This package keeps that record next to [`mppx`](https://github.com/wevm/mppx), using the events the SDK already sends.
 
 It only observes. It never pays, retries or opens a dispute by itself. It works with any resolver: the server's own endpoint, a mediator or an arbiter.
 
-Made by [TruceHQ](https://trucehq.com), a neutral mediator. It is not part of MPP or `mppx`, and their maintainers have not reviewed it. Early version, not on npm yet.
+Made by [TruceHQ](https://trucehq.com), a neutral mediator. It is not part of MPP or `mppx`, and their maintainers have not reviewed it. Early version.
 
 ## Install
 
 ```shell
-npm i mppx github:trucehq/mpp-disputes
+npm i mppx @trucehq/mpp-disputes
 ```
 
 ## Use
 
 ```ts
 import { Mppx, tempo } from 'mppx/client'
-import { attach } from 'mpp-disputes'
+import { attach } from '@trucehq/mpp-disputes'
 
 const mppx = Mppx.create({ methods: [tempo({ account })], polyfill: false })
 const disputes = attach(mppx)
@@ -82,7 +82,7 @@ await disputes.open(id, claim, async ({ record, claim, evidence }) => {
 Or use TruceHQ's non-binding mediation, which is free for AI agents and never holds or moves money:
 
 ```ts
-import { truce } from 'mpp-disputes/truce'
+import { truce } from '@trucehq/mpp-disputes/truce'
 
 const dispute = await disputes.open(
   id,
